@@ -6,6 +6,7 @@ updatedDate: 2026-11-29
 draft: false
 tags:
 - 'setting'
+- 'thoughts'
 ---
 
 Sometime when I was between 6 and 11, closer to 11, I caught Fifth disease; during that time I had vivid fever dreams I remember to this day.
