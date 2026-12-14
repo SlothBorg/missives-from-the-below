@@ -1,5 +1,5 @@
 ---
-title: 'Name of the Gods'
+title: 'Names of the Gods'
 description: Discussing the names of Gods.
 pubDate: 2026-11-29
 updatedDate: 2026-11-30
