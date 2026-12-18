@@ -1,0 +1,194 @@
+---
+/**
+ * Photo gallery for .mdx posts
+ *
+ *   import Gallery from "../../components/Gallery.astro";
+ *
+ *   <Gallery images={[
+ *     { src: "cave_1.jpg", alt: "The cave mouth" },
+ *     { src: "cave_2.jpg", alt: "Bats overhead", caption: "Optional caption" },
+ *   ]} />
+ *
+ * `src` is the path from src/assets/blog/
+ */
+
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+type GalleryImage = {
+    src: string | ImageMetadata;
+    alt: string;
+    caption?: string;
+};
+
+interface Props {
+    images: GalleryImage[];
+    /** Thumbnail aspect ratio, e.g. "1", "4/3", "3/4". Default "1" (square). */
+    aspect?: string;
+    /** Minimum thumbnail width in px before wrapping to fewer columns. */
+    minWidth?: number;
+}
+
+const { images, aspect = "1", minWidth = 180 } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+    "/src/assets/blog/**/*.{jpg,jpeg,png,webp,avif,gif}",
+);
+
+async function resolve(src: string | ImageMetadata): Promise<ImageMetadata> {
+    if (typeof src !== "string") return src;
+    const key = `/src/assets/blog/${src.replace(/^\.?\//, "")}`;
+    const loader = files[key];
+    if (!loader) throw new Error(`Gallery: image not found at ${key}`);
+    return (await loader()).default;
+}
+
+const items = await Promise.all(
+    images.map(async ({ src, alt, caption }) => {
+        const meta = await resolve(src);
+        const [thumb, full] = await Promise.all([
+            getImage({ src: meta, width: 480, format: "webp" }),
+            getImage({
+                src: meta,
+                width: Math.min(meta.width, 1600),
+                format: "webp",
+            }),
+        ]);
+        return { alt, caption, thumb: thumb.src, full: full.src };
+    }),
+);
+---
+
+<div
+    class="gallery"
+    style={`--gallery-aspect: ${aspect}; --gallery-min: ${minWidth}px;`}
+>
+    {items.map((img) => (
+        <figure>
+            <a
+                href={img.full}
+                data-gallery-full
+                data-caption={img.caption ?? img.alt}
+            >
+                <img
+                    src={img.thumb}
+                    alt={img.alt}
+                    loading="lazy"
+                    decoding="async"
+                />
+            </a>
+            {img.caption && <figcaption>{img.caption}</figcaption>}
+        </figure>
+    ))}
+</div>
+
+<dialog class="gallery-lightbox">
+    <form method="dialog">
+        <button aria-label="Close">×</button>
+    </form>
+    <img alt="" />
+    <p></p>
+</dialog>
+
+<style>
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(min(var(--gallery-min), 100%), 1fr)
+        );
+        gap: 8px;
+        margin: 1.5em 0;
+    }
+    .gallery figure {
+        margin: 0;
+    }
+    .gallery a {
+        display: block;
+    }
+    .gallery img {
+        display: block;
+        width: 100%;
+        aspect-ratio: var(--gallery-aspect);
+        object-fit: cover;
+        border-radius: 3px;
+        transition: opacity 0.15s;
+    }
+    .gallery a:hover img {
+        opacity: 0.85;
+    }
+    .gallery figcaption {
+        font-size: 0.85em;
+        margin-top: 4px;
+    }
+
+    .gallery-lightbox {
+        max-width: 95vw;
+        max-height: 95vh;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #eee;
+        text-align: center;
+    }
+    .gallery-lightbox::backdrop {
+        background: rgba(0, 0, 0, 0.85);
+    }
+    .gallery-lightbox img {
+        display: block;
+        max-width: 95vw;
+        max-height: 88vh;
+        margin: auto;
+    }
+    .gallery-lightbox p {
+        margin: 6px 0 0;
+        font-size: 0.9em;
+    }
+    .gallery-lightbox form {
+        position: fixed;
+        top: 10px;
+        right: 16px;
+    }
+    .gallery-lightbox button {
+        background: none;
+        border: 0;
+        color: #fff;
+        font-size: 2em;
+        line-height: 1;
+    }
+</style>
+
+<script>
+    document.addEventListener("click", (e) => {
+        const link = (e.target as Element).closest<HTMLAnchorElement>(
+            "a[data-gallery-full]",
+        );
+
+        if (!link) {
+            return;
+        }
+
+        const dialog = link.closest(".gallery")
+            ?.nextElementSibling as HTMLDialogElement | null;
+
+        if (!dialog?.showModal) {
+            return;
+        }
+        e.preventDefault();
+
+        dialog.querySelector("img")!.src = link.href;
+        dialog.querySelector("img")!.alt = link.querySelector("img")?.alt ?? "";
+        dialog.querySelector("p")!.textContent = link.dataset.caption ?? "";
+        dialog.showModal();
+    });
+
+    // Click outside the image to closes the modal.
+    document.addEventListener("click", (e) => {
+        const t = e.target as Element;
+        if (
+            t instanceof HTMLDialogElement &&
+            t.classList.contains("gallery-lightbox")
+        )
+            t.close();
+    });
+</script>

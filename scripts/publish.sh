@@ -3,9 +3,10 @@
 dir="./src/content/blog/drafts"
 cd "$dir"
 
-files=( *.md )
-if [[ ! -e "${files[0]}" ]]; then
-    echo "No .md files found in $PWD"
+shopt -s nullglob
+files=( *.md *.mdx )
+if (( ${#files[@]} == 0 )); then
+    echo "No .md or .mdx files found in $PWD"
     exit 1
 fi
 
@@ -22,8 +23,13 @@ sed -i 's/^draft: true$/draft: false/' "$f"
 today=$(date +%F)
 sed -i "s/^updatedDate: .*$/updatedDate: $today/" "$f"
 
-# Fix file paths
-sed -i 's|](\.\./\.\./\.\./assets/blog/|](../../assets/blog/|g' "$f"
+# File paths need to be moves up one folder,
+# - markdown images:  ](../../../assets/blog/...)
+# - mdx imports:      from "../../../components/Gallery.astro" (or assets)
+sed -i -E \
+    -e 's|]\(\.\./\.\./\.\./assets/blog/|](../../assets/blog/|g' \
+    -e "s#^(import .* from ['\"])\.\./\.\./\.\./#\1../../#" \
+    "$f"
 
 mv "$f" ../
 echo "Published: $f -> $(cd .. && pwd)/$f"
