@@ -14,7 +14,7 @@ function countTags(posts: Post[]) {
 }
 
 const blogTags = countTags(await getCollection("blog"));
-const dungeonTags = countTags(await getCollection("dungeon"));
+const settingTags = countTags(await getCollection("setting"));
 ---
 
 <Base title="Tags" description="All tags">
@@ -27,13 +27,13 @@ const dungeonTags = countTags(await getCollection("dungeon"));
     ))}
   </ul>
 
-  {dungeonTags.length > 0 && (
+  {settingTags.length > 0 && (
     <>
-      <h2>Dungeon tags</h2>
+      <h2>Setting tags</h2>
       <ul>
-        {dungeonTags.map(([tag, count]) => (
+        {settingTags.map(([tag, count]) => (
           <li>
-            <a href={tagPath(tag, "dungeon")}>{tag}</a> ({count})
+            <a href={tagPath(tag, "setting")}>{tag}</a> ({count})
           </li>
         ))}
       </ul>

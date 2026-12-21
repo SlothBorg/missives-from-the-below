@@ -5,7 +5,7 @@ import Base from "../../../layouts/Base.astro";
 import { isPublished, postDate } from "../../../lib/content";
 
 export async function getStaticPaths() {
-  const posts = (await getCollection("dungeon"))
+  const posts = (await getCollection("setting"))
     .filter(isPublished)
     .sort((b, a) => postDate(a).valueOf() - postDate(b).valueOf());
   const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
@@ -19,8 +19,8 @@ export async function getStaticPaths() {
 const { tag, posts } = Astro.props;
 ---
 
-<Base title={`Dungeon posts tagged ${tag}`} description={`Dungeon posts tagged ${tag}.`}>
-  <h3>Filtering dungeon for "{tag}"</h3>
-  <a href="/dungeon/">Remove filter</a>
+<Base title={`Setting posts tagged ${tag}`} description={`Setting posts tagged ${tag}.`}>
+  <h3>Filtering setting for "{tag}"</h3>
+  <a href="/setting/">Remove filter</a>
   <PostList {posts} showTags={false} />
 </Base>

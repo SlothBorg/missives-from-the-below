@@ -25,13 +25,12 @@ const blog = defineCollection({
   }),
 });
 
-const dungeon = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/dungeon" }),
+const setting = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/setting" }),
   schema: z.object({
     title: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    level: z.string(),
     tags: z
       .array(
         z
@@ -47,4 +46,4 @@ const dungeon = defineCollection({
   }),
 });
 
-export const collections = { blog, dungeon };
+export const collections = { blog, setting };

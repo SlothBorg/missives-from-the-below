@@ -4,7 +4,7 @@ import BlogPost from "../../layouts/BlogPost.astro";
 import { isPublished } from "../../lib/content";
 
 export async function getStaticPaths() {
-    const posts = (await getCollection("dungeon")).filter(isPublished);
+    const posts = (await getCollection("setting")).filter(isPublished);
 
     return posts.map((entry) => ({
         params: { slug: entry.id },
@@ -13,13 +13,13 @@ export async function getStaticPaths() {
 }
 
 interface RouteProps {
-    entry: CollectionEntry<"dungeon">;
+    entry: CollectionEntry<"setting">;
 }
 
 const { entry } = Astro.props as RouteProps;
 const { Content } = await render(entry);
 ---
 
-<BlogPost {...entry.data} collection="dungeon">
+<BlogPost {...entry.data} collection="setting">
     <Content />
 </BlogPost>

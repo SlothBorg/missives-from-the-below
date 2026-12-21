@@ -1,7 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 import { SITE_DESCRIPTION, IS_PROD } from "../consts";
 
-export type Post = CollectionEntry<"blog" | "dungeon">;
+export type Post = CollectionEntry<"blog" | "setting">;
 
 export function getPostUrl(post: Post): string {
   return `/${post.collection}/${post.id}/`;
@@ -10,6 +10,12 @@ export function getPostUrl(post: Post): string {
 export function getDescription(entry: Post): string {
   const description = entry.collection === "blog" ? entry.data.description : undefined;
   return description || excerpt(entry.body) || SITE_DESCRIPTION;
+}
+
+export function settingSection(post: Post): string {
+  const parts = post.id.split("/");
+  if (parts.length < 2) return "";
+  return parts[0].replace(/-/g, " ").replace(/\b\p{L}/gu, (c) => c.toUpperCase());
 }
 
 export function excerpt(markdown = "", length = 157): string {
@@ -36,6 +42,6 @@ export function postDate(post: Post): Date {
 }
 
 export function tagPath(tag: string, collection: Post["collection"] = "blog"): string {
-  const base = collection === "dungeon" ? "/dungeon/tags/" : "/tags/";
+  const base = collection === "setting" ? "/setting/tags/" : "/tags/";
   return `${base}${encodeURIComponent(tag)}/`;
 }
