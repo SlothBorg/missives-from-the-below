@@ -8,8 +8,7 @@ export function getPostUrl(post: Post): string {
 }
 
 export function getDescription(entry: Post): string {
-  const description = entry.collection === "blog" ? entry.data.description : undefined;
-  return description || excerpt(entry.body) || SITE_DESCRIPTION;
+  return entry.data.description || excerpt(entry.body) || SITE_DESCRIPTION;
 }
 
 export function settingSection(post: Post): string {
