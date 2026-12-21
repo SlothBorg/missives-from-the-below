@@ -4,7 +4,7 @@ title: Blogroll
 description: Blogs I follow.
 ---
 
-## A, non-exhaustive, list of blogs I follow, on the topic of or relating to RPGs.
+### A, non-exhaustive, list of blogs I follow, on the topic of or relating to RPGs.
 
 * [Rise Up Comus](https://riseupcomus.blogspot.com/) - Joshua McCrowell creator of [His Majesty the Worm](https://www.hismajestytheworm.games/)
 * [New School Revolution ](https://newschoolrevolution.com/) - Yochai Gal creator of [Cairn](https://cairnrpg.com/)

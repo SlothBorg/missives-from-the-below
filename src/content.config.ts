@@ -25,4 +25,26 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const setting = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/setting" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z
+      .array(
+        z
+          .string()
+          .min(1)
+          .max(64)
+          .refine(
+            (t) => /[\p{L}\p{N}]/u.test(t),
+            "Tags must contain at least one letter or number.",
+          ),
+      )
+      .default([]),
+  }),
+});
+
+export const collections = { blog, setting };

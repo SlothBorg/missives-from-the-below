@@ -1,12 +1,20 @@
 import type { CollectionEntry } from "astro:content";
 import { SITE_DESCRIPTION, IS_PROD } from "../consts";
 
-export function getPostUrl(post: CollectionEntry<"blog">): string {
-  return `/blog/${post.id}/`;
+export type Post = CollectionEntry<"blog" | "setting">;
+
+export function getPostUrl(post: Post): string {
+  return `/${post.collection}/${post.id}/`;
 }
 
-export function getDescription(entry: CollectionEntry<"blog">): string {
+export function getDescription(entry: Post): string {
   return entry.data.description || excerpt(entry.body) || SITE_DESCRIPTION;
+}
+
+export function settingSection(post: Post): string {
+  const parts = post.id.split("/");
+  if (parts.length < 2) return "";
+  return parts[0].replace(/-/g, " ").replace(/\b\p{L}/gu, (c) => c.toUpperCase());
 }
 
 export function excerpt(markdown = "", length = 157): string {
@@ -22,18 +30,17 @@ export function excerpt(markdown = "", length = 157): string {
   return plainText.length > length ? `${plainText.slice(0, length - 1).trimEnd()}…` : plainText;
 }
 
-export function isPublished(post: CollectionEntry<"blog">): boolean {
-  if (IS_PROD) {
-    return !post.data.draft && post.data.pubDate <= new Date();
-  } else {
-    return post.data.pubDate <= new Date();
-  }
+export function isPublished(post: Post): boolean {
+  const isDraft = post.collection === "blog" && post.data.draft;
+  if (IS_PROD && isDraft) return false;
+  return post.data.pubDate <= new Date();
 }
 
-export function postDate(post: CollectionEntry<"blog">): Date {
+export function postDate(post: Post): Date {
   return post.data.updatedDate ?? post.data.pubDate;
 }
 
-export function tagPath(tag: string): string {
-  return `/tags/${encodeURIComponent(tag)}/`;
+export function tagPath(tag: string, collection: Post["collection"] = "blog"): string {
+  const base = collection === "setting" ? "/setting/tags/" : "/tags/";
+  return `${base}${encodeURIComponent(tag)}/`;
 }

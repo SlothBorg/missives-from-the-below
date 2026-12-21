@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import PostList from "../../../components/PostList.astro";
+import Base from "../../../layouts/Base.astro";
+import { isPublished, postDate } from "../../../lib/content";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("setting"))
+    .filter(isPublished)
+    .sort((b, a) => postDate(a).valueOf() - postDate(b).valueOf());
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Base title={`Setting posts tagged ${tag}`} description={`Setting posts tagged ${tag}.`}>
+  <h3>Filtering setting for "{tag}"</h3>
+  <a href="/setting/">Remove filter</a>
+  <PostList {posts} showTags={false} />
+</Base>

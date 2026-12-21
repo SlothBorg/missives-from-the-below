@@ -31,11 +31,12 @@ export const SITE_FAVICON = "/favicon.svg";
 // Optional stylesheet in public/, e.g. "/custom.css".
 export const CUSTOM_STYLESHEET: string | undefined = undefined;
 
-// Add navigation and footer links here without editing components.
+// Add navigation and footer links
 export const NAV_ITEMS: LinkItem[] = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog/" },
   { label: "Tags", href: "/tags/" },
+  { label: "Setting", href: "/setting/" },
   { label: "Blogroll", href: "/blogroll/" },
 ];
 export const FOOTER_ITEMS: FooterItem[] = [
