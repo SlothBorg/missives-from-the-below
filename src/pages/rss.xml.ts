@@ -7,7 +7,7 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../consts";
 import { getDescription, getPostUrl, isPublished, postDate } from "../lib/content";
 
 export const GET = (async (context) => {
-  const posts = (await getCollection("blog"))
+  const posts = [...(await getCollection("blog")), ...(await getCollection("dungeon"))]
     .filter(isPublished)
     .sort((b, a) => postDate(a).valueOf() - postDate(b).valueOf());
 
@@ -23,15 +23,19 @@ export const GET = (async (context) => {
     items: await Promise.all(
       posts.map(async (post) => {
         const { Content } = await render(post);
+        const isDungeon = post.collection === "dungeon";
+        const html = await container.renderToString(Content, {
+          request: new Request(new URL(getPostUrl(post), site)),
+        });
 
         return {
-          title: post.data.title,
+          title: isDungeon ? `[Dungeon] ${post.data.title}` : post.data.title,
           description: getDescription(post),
           pubDate: postDate(post),
-          categories: post.data.tags,
-          content: await container.renderToString(Content, {
-            request: new Request(new URL(getPostUrl(post), site)),
-          }),
+          categories: isDungeon ? ["Dungeon", ...post.data.tags] : post.data.tags,
+          content: isDungeon
+            ? `<p><em>From the Dungeon · Level ${post.data.level}</em></p>${html}`
+            : html,
           link: getPostUrl(post),
         };
       }),

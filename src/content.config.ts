@@ -43,8 +43,7 @@ const dungeon = defineCollection({
             "Tags must contain at least one letter or number.",
           ),
       )
-      .default([])
-      .optional(),
+      .default([]),
   }),
 });
 

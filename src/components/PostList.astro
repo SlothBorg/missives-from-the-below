@@ -1,14 +1,15 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import FormattedDate from "./FormattedDate.astro";
-import { getPostUrl, postDate, tagPath } from "../lib/content";
+import { getPostUrl, postDate, tagPath, type Post } from "../lib/content";
 
 interface Props {
-    posts: CollectionEntry<"blog" | "dungeon">[];
+    posts: Post[];
     showTags?: boolean;
 }
 
 const { posts, showTags = true } = Astro.props;
+// A list only ever holds one kind of post, so its tags link to that section.
+const collection = posts[0]?.collection ?? "blog";
 const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort(
     (a, b) => a.localeCompare(b),
 );
@@ -22,7 +23,7 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort(
                     <span>
                         <FormattedDate date={postDate(post)} />
                     </span>
-                    {post.data.draft && <em>draft&nbsp;</em>}
+                    {post.collection === "blog" && post.data.draft && <em>draft&nbsp;</em>}
                     <a href={getPostUrl(post)}>{post.data.title}</a>
                 </li>
             ))}
@@ -30,7 +31,7 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort(
         {showTags && tags.length > 0 && (
             <div class="tags">
                 {tags.map((tag) => (
-                    <a class="tag" href={tagPath(tag)} rel="nofollow">
+                    <a class="tag" href={tagPath(tag, collection)} rel="nofollow">
                         #{tag}
                     </a>
                 ))}

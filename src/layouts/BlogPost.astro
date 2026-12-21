@@ -9,9 +9,10 @@ interface Props {
     pubDate: Date;
     updatedDate?: Date;
     tags?: string[];
+    collection?: "blog" | "dungeon";
 }
 
-const { title, description, pubDate, updatedDate, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, tags = [], collection = "blog" } = Astro.props;
 ---
 
 <Base
@@ -30,7 +31,7 @@ const { title, description, pubDate, updatedDate, tags = [] } = Astro.props;
                 .slice()
                 .sort()
                 .map((tag) => (
-                    <a class="tag" href={tagPath(tag)} rel="nofollow">
+                    <a class="tag" href={tagPath(tag, collection)} rel="nofollow">
                         #{tag}
                     </a>
                 ))}
