@@ -86,8 +86,10 @@ const items = await Promise.all(
     <form method="dialog">
         <button aria-label="Close">×</button>
     </form>
+    <button type="button" class="gallery-nav prev" aria-label="Previous image">‹</button>
     <img alt="" />
     <p></p>
+    <button type="button" class="gallery-nav next" aria-label="Next image">›</button>
 </dialog>
 
 <style>
@@ -150,45 +152,126 @@ const items = await Promise.all(
         right: 16px;
     }
     .gallery-lightbox button {
+        cursor: pointer;
         background: none;
         border: 0;
         color: #fff;
         font-size: 2em;
         line-height: 1;
     }
+    .gallery-lightbox .gallery-nav {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 3em;
+        padding: 0.25em 0.4em;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 4px;
+    }
+    .gallery-lightbox .gallery-nav:hover {
+        background: rgba(0, 0, 0, 0.7);
+    }
+    .gallery-lightbox .gallery-nav[hidden] {
+        display: none;
+    }
+    .gallery-lightbox .prev {
+        left: 12px;
+    }
+    .gallery-lightbox .next {
+        right: 12px;
+    }
 </style>
 
 <script>
-    document.addEventListener("click", (e) => {
-        const link = (e.target as Element).closest<HTMLAnchorElement>(
-            "a[data-gallery-full]",
+    // Index of the image currently shown in each open lightbox.
+    const current = new WeakMap<HTMLDialogElement, number>();
+
+    function linksFor(dialog: HTMLDialogElement) {
+        return Array.from(
+            dialog.previousElementSibling?.querySelectorAll<HTMLAnchorElement>(
+                "a[data-gallery-full]",
+            ) ?? [],
         );
+    }
+
+    function show(dialog: HTMLDialogElement, index: number) {
+        const links = linksFor(dialog);
+        const link = links[index];
 
         if (!link) {
             return;
         }
 
-        const dialog = link.closest(".gallery")
-            ?.nextElementSibling as HTMLDialogElement | null;
+        current.set(dialog, index);
+        const img = dialog.querySelector("img")!;
+        img.src = link.href;
+        img.alt = link.querySelector("img")?.alt ?? "";
+        dialog.querySelector("p")!.textContent = link.dataset.caption ?? "";
 
-        if (!dialog?.showModal) {
+        // Only "next" on the first image, only "back" on the last.
+        dialog.querySelector<HTMLButtonElement>(".gallery-nav.prev")!.hidden =
+            index === 0;
+        dialog.querySelector<HTMLButtonElement>(".gallery-nav.next")!.hidden =
+            index === links.length - 1;
+    }
+
+    function step(dialog: HTMLDialogElement, delta: number) {
+        const index = (current.get(dialog) ?? 0) + delta;
+        if (index >= 0 && index < linksFor(dialog).length) {
+            show(dialog, index);
+        }
+    }
+
+    document.addEventListener("click", (e) => {
+        const target = e.target as Element;
+
+        // Thumbnail clicked: open the lightbox on that image.
+        const link = target.closest<HTMLAnchorElement>("a[data-gallery-full]");
+        if (link) {
+            const dialog = link.closest(".gallery")
+                ?.nextElementSibling as HTMLDialogElement | null;
+
+            if (!dialog?.showModal) {
+                return;
+            }
+            e.preventDefault();
+
+            show(dialog, linksFor(dialog).indexOf(link));
+            dialog.showModal();
             return;
         }
-        e.preventDefault();
 
-        dialog.querySelector("img")!.src = link.href;
-        dialog.querySelector("img")!.alt = link.querySelector("img")?.alt ?? "";
-        dialog.querySelector("p")!.textContent = link.dataset.caption ?? "";
-        dialog.showModal();
+        // On-screen prev/next buttons.
+        const nav = target.closest<HTMLButtonElement>(".gallery-nav");
+        if (nav) {
+            const dialog = nav.closest<HTMLDialogElement>(".gallery-lightbox")!;
+            step(dialog, nav.classList.contains("next") ? 1 : -1);
+            return;
+        }
+
+        // Click outside the image closes the modal.
+        if (
+            target instanceof HTMLDialogElement &&
+            target.classList.contains("gallery-lightbox")
+        ) {
+            target.close();
+        }
     });
 
-    // Click outside the image to closes the modal.
-    document.addEventListener("click", (e) => {
-        const t = e.target as Element;
-        if (
-            t instanceof HTMLDialogElement &&
-            t.classList.contains("gallery-lightbox")
-        )
-            t.close();
+    // Arrow keys move between images while a lightbox is open.
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") {
+            return;
+        }
+
+        const dialog = document.querySelector<HTMLDialogElement>(
+            "dialog.gallery-lightbox[open]",
+        );
+        if (!dialog) {
+            return;
+        }
+
+        e.preventDefault();
+        step(dialog, e.key === "ArrowRight" ? 1 : -1);
     });
 </script>
