@@ -12,7 +12,9 @@ tags:
 
 ### Background
 
-In August of 2003 I bought a copy of the D&D 3rd edition Fiend Folio, on page 179 is the [Tunnel Terror](https://www.realmshelps.net/monsters/block/Tunnel_Terror).
+In August of 2003 I bought a copy of the D&D 3rd edition Fiend Folio from the [Waldenbooks](https://en.wikipedia.org/wiki/Waldenbooks) at the local mall. RIP on both accounts.
+
+On page 179, of that book, is the [Tunnel Terror](https://www.realmshelps.net/monsters/block/Tunnel_Terror).
 
 ![Tunnel Terror from the 3rd ed. Fiend Folio ](../../assets/blog/Tunnel_Terror.png)
 
@@ -28,15 +30,15 @@ I think this was the first time I had the idea of a "Living Dungeon".
 
 When I say "living dungeon" I mean a dungeon that is in and of itself a "living thing" with some degree of sentience, if not sapience. Not the perhaps more common meaning of a dungeon ecology that makes sense, which is a useful concept for another time.
 
-*I like both concepts but I'm mainly focusing on the first here.*
+*I like both concepts, but I'm mainly focusing on the first here.*
 
 This, of course, isn't a new concept, it has its roots in the first editions of D&D in the brown book. The dungeon was a mythic underworld that was actively hostile to adventures. Doors would open for monsters and close on their own to foil the players.
 
 #### Examples
 
 * [Eyes of the Stone Thief](https://pelgranepress.com/product/eyes-of-the-stone-thief/) - a 13th Age adventure about a living dungeon that really hates the players.
-* [Bloodbath Dungeon 2 - And He Shall Eat The Sun ](https://www.duckandcrow.com/product/bd02-and-he-shall-eat-the-sun/U23EAROF3U2I4CHMQLVWPC3U) - an OSR style convention game that takes place inside a giant beast made of stone and flesh.
-* [Vast: The Crystal Caverns](https://ledergames.com/products/vast-the-crystal-caverns) - a board game by Leader Games, company behind Root and others, where players take on different roles one of which is the titular cave.
+* [Bloodbath Dungeon 2 - And He Shall Eat The Sun ](https://www.duckandcrow.com/product/bd02-and-he-shall-eat-the-sun/U23EAROF3U2I4CHMQLVWPC3U) - an OSR-style convention game that takes place inside a giant beast made of stone and flesh.
+* [Vast: The Crystal Caverns](https://ledergames.com/products/vast-the-crystal-caverns) - a board game by Leader Games, company behind Root and others, where players take on different roles, one of which is the titular cave.
 
 ### Where Am I Going with All of This?
 
@@ -44,7 +46,7 @@ This, of course, isn't a new concept, it has its roots in the first editions of 
 
 **The Below** is at best ambivalent to adventures and more likely hostile. Its hostility increases as players descend further into its depths.
 
-Its flesh is stone, living stone. Its immune system is traps and "monsters", adventures are a foreign body come to steal and harm it.
+Its flesh is living stone, its immune system is traps and "monsters", adventures are foreign bodies that have come to do it harm.
 
 When you wander down a tunnel you don't need to worry about encountering a Tunnel Terror, or that this part of the tunnel is a giant worm. The tunnel is aware of your passage and is itself hostile to you.
 
