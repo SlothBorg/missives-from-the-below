@@ -12,4 +12,9 @@ const posts = (await getCollection("blog"))
 
 <Base title="Blog" description={SITE_DESCRIPTION}>
     <PostList {posts} />
+
+    <hr />
+    <p>
+        For more content like this <a href="/rss.xml">Subscribe via RSS</a>
+    </p>
 </Base>

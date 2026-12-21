@@ -12,6 +12,8 @@ This project is, more or less, broken down into the following categories:
 
 ### [Setting](/tags/setting/)
 
+[Subscribe via RSS](setting/rss.xml) for the worldbuilding content inspired by [Dungeon23](https://seanmccoy.substack.com/p/dungeon23) 
+
 Made up of **The City**, **The Below**, **The Province**, **The Wild**, **The Waste**, and **The Above**
 
 #### Setting Design Constraints
