@@ -86,5 +86,6 @@ const structuredData =
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL("rss.xml", Astro.site)} />
+  <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} · Setting`} href={new URL("setting/rss.xml", Astro.site)} />
   <link rel="sitemap" href="/sitemap-index.xml" />
 </Fragment>
