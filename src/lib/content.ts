@@ -1,7 +1,9 @@
 import type { CollectionEntry } from "astro:content";
 import { SITE_DESCRIPTION, IS_PROD } from "../consts";
 
-export function getPostUrl(post: CollectionEntry<"blog">): string {
+export type Post = CollectionEntry<"blog" | "dungeon">;
+
+export function getPostUrl(post: Post): string {
   return `/blog/${post.id}/`;
 }
 
@@ -30,7 +32,7 @@ export function isPublished(post: CollectionEntry<"blog">): boolean {
   }
 }
 
-export function postDate(post: CollectionEntry<"blog">): Date {
+export function postDate(post: Post): Date {
   return post.data.updatedDate ?? post.data.pubDate;
 }
 

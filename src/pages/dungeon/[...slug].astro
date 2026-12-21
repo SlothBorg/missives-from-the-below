@@ -1,0 +1,25 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BlogPost from "../../layouts/BlogPost.astro";
+
+export async function getStaticPaths() {
+    const posts = await getCollection("dungeon");
+
+    return posts.map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry },
+    }));
+}
+
+interface RouteProps {
+    entry: CollectionEntry<"dungeon">;
+    description: string;
+}
+
+const { entry } = Astro.props as RouteProps;
+const { Content } = await render(entry);
+---
+
+<BlogPost {...entry.data}>
+    <Content />
+</BlogPost>
