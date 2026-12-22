@@ -2,6 +2,7 @@
 title: 'The Kelp Forest - Vibe'
 description: '2026-12-21 - The Kelp Forest - Vibe'
 pubDate: 2026-12-21
+updatedDate: 2026-12-21
 tags:
 - 'the below'
 - 'kelp forest'

@@ -2,6 +2,7 @@
 title: 'The Brass Bauble - Vibe'
 description: '2026-12-21 - The Brass Bauble - Vibe'
 pubDate: 2026-12-21
+updatedDate: 2026-12-21
 tags:
 - 'the below'
 - 'the brass bauble'

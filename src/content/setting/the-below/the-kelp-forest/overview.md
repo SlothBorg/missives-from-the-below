@@ -2,6 +2,7 @@
 title: 'The Kelp Forest - Overview'
 description: '2026-12-21 - The Kelp Forest - Overview'
 pubDate: 2026-12-21
+updatedDate: 2026-12-21
 tags:
 - 'the below'
 - 'kelp forest'
