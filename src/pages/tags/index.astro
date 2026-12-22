@@ -4,13 +4,13 @@ import Base from "../../layouts/Base.astro";
 import { isPublished, tagPath, type Post } from "../../lib/content";
 
 function countTags(posts: Post[]) {
-  const counts = new Map<string, number>();
-  for (const post of posts.filter(isPublished)) {
-    for (const tag of post.data.tags) {
-      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    const counts = new Map<string, number>();
+    for (const post of posts.filter(isPublished)) {
+        for (const tag of post.data.tags) {
+            counts.set(tag, (counts.get(tag) ?? 0) + 1);
+        }
     }
-  }
-  return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 }
 
 const blogTags = countTags(await getCollection("blog"));
@@ -18,25 +18,28 @@ const settingTags = countTags(await getCollection("setting"));
 ---
 
 <Base title="Tags" description="All tags">
-  <h1>Tags</h1>
-  <ul>
-    {blogTags.map(([tag, count]) => (
-      <li>
-        <a href={tagPath(tag)}>{tag}</a> ({count})
-      </li>
-    ))}
-  </ul>
-
-  {settingTags.length > 0 && (
-    <>
-      <h2>Setting tags</h2>
-      <ul>
-        {settingTags.map(([tag, count]) => (
-          <li>
-            <a href={tagPath(tag, "setting")}>{tag}</a> ({count})
-          </li>
+    <h1>Blog Tags</h1>
+    <p>
+        <a href="#setting-tags">Setting tags.</a>
+    </p>
+    <ul>
+        {blogTags.map(([tag, count]) => (
+            <li>
+                <a href={tagPath(tag)}>{tag}</a> ({count})
+            </li>
         ))}
-      </ul>
-    </>
-  )}
+    </ul>
+
+    {settingTags.length > 0 && (
+        <>
+            <h2 id="setting-tags">Setting tags</h2>
+            <ul>
+                {settingTags.map(([tag, count]) => (
+                    <li>
+                        <a href={tagPath(tag, "setting")}>{tag}</a> ({count})
+                    </li>
+                ))}
+            </ul>
+        </>
+    )}
 </Base>
