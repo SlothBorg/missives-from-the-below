@@ -1,5 +1,5 @@
 ---
-title: 'Encounters - 2026-02-02'
+title: 'The Below Encounters - 2026-02-02'
 description: '2026-02-02 - Encounters'
 pubDate: 2026-02-02
 updatedDate: 2026-12-21

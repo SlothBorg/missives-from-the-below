@@ -1,12 +1,11 @@
 ---
-title: 'Grand Catacombs - vibes'
-description: '2026-01-06 - Grand Catacombs - vibes'
+title: 'Grand Catacombs'
+description: '2026-01-06 - Grand Catacombs'
 pubDate: 2026-01-06
 updatedDate: 2026-12-21
 tags:
 - 'the below'
 - 'Grand Catacombs'
-- 'vibe'
 ---
 
 ## Grand Catacombs
